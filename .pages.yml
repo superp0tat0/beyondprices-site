@@ -1,0 +1,326 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# This file decides what shows up in the editing back end at app.pagescms.org.
+# Every form below saves into content/, and build.py turns content/ into the website.
+
+media:
+  - name: images
+    label: Images
+    input: content/images
+    output: /images
+    categories: [image]
+    maxsize: 2MB
+  - name: research
+    label: Research PDFs
+    input: content/research
+    output: /research
+    extensions: [pdf]
+
+content:
+  - name: memos
+    label: Monthly Memos
+    type: collection
+    path: content/memos
+    filename: '{year}-{month}-{primary}.md'
+    view:
+      fields: [title, headline, date]
+      primary: title
+      sort: [date, title]
+      search: [title, headline]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: 'The line above the headline, for example "December 2026 Monthly Investment Memo".'
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+        description: 'The main idea of the memo. Shown in large type on the memo and as its name in lists.'
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: 'Sets the order of memos and the web address (a December 2026 memo lives at /monthly-memos/december-2026/).'
+      - name: date_label
+        label: Date as shown (optional)
+        type: string
+        description: 'Leave empty to show the full date, like "December 31, 2026". Fill in to show something else, like "December 2026".'
+      - name: author
+        label: Author
+        type: string
+        default: Francie Chen
+        required: true
+      - name: body
+        label: Memo text
+        type: rich-text
+        options:
+          media: images
+        description: 'Use Heading 2 for section titles. The first paragraph gets the large green first letter automatically.'
+
+  - name: insights
+    label: Insights (research PDFs)
+    type: collection
+    path: content/insights
+    filename: '{primary}.md'
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        type: string
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: 'Sets the order of the list. Shown as a full date unless "Date as shown" is filled in.'
+      - name: date_label
+        label: Date as shown (optional)
+        type: string
+        description: 'For example "November 2023". Leave empty to show the full date.'
+      - name: pages
+        label: Number of pages
+        type: number
+        options:
+          min: 1
+      - name: author
+        label: Author / credit
+        type: string
+        default: Francie Chen
+      - name: pdf
+        label: PDF file
+        type: file
+        required: true
+        options:
+          media: research
+          extensions: [pdf]
+
+  - name: pages
+    label: About and Philosophy
+    type: collection
+    path: content/pages
+    operations:
+      create: false
+      rename: false
+      delete: false
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+      - name: subtitle
+        label: Line under the title
+        type: string
+      - name: tab_title
+        label: Short name for the browser tab (optional)
+        type: string
+        description: 'Leave empty to use the page title.'
+      - name: body
+        label: Page text
+        type: rich-text
+        options:
+          media: images
+        description: 'Use Heading 2 for section titles. In a quote block, put the source on its own paragraph inside the quote: it is shown as a small source line under it.'
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.yml
+    fields:
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+      - name: lede
+        label: Second line (italic)
+        type: string
+      - name: portrait
+        label: Portrait
+        type: image
+        options:
+          media: images
+          extensions: [jpg, jpeg, png, webp]
+        description: 'A vertical photo works best (4:5). Keep it under 2 MB.'
+      - name: chart_label
+        label: Chart title
+        type: string
+      - name: chart_link_text
+        label: Link under the chart
+        type: string
+        description: 'This is plain text: if it mentions a figure, update it when the figure changes.'
+      - name: intro
+        label: Introduction blocks
+        type: object
+        list:
+          min: 1
+          max: 3
+          collapsible:
+            collapsed: true
+            summary: '{label}: {heading}'
+        fields:
+          - name: label
+            label: Small label
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: link_text
+            label: Link text
+            type: string
+          - name: link_to
+            label: Link goes to
+            type: select
+            options:
+              values:
+                - { value: /about/, label: About }
+                - { value: /philosophy/, label: Philosophy }
+                - { value: /performance/, label: Performance }
+                - { value: /insights/, label: Insights }
+                - { value: /monthly-memos/, label: Monthly Memos }
+                - { value: /contact/, label: Contact }
+
+  - name: performance
+    label: Performance (add new figures)
+    type: file
+    path: content/performance.yml
+    fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: fx_heading
+        label: FX section heading
+        type: string
+      - name: fx_updates
+        label: New FX figures
+        type: object
+        description: 'Add one row per date. Enter the CUMULATIVE return since the start, in percent: if the page should read "Cumulative return 840.10%", enter 840.10. The charts, the annualized returns, the "as of" date and the home page all update from these rows. Entering a date that already exists replaces that day.'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date}: {portfolio}% / {net}% net'
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: portfolio
+            label: Portfolio Return, cumulative %
+            type: number
+            required: true
+          - name: net
+            label: Return net of fees, cumulative %
+            type: number
+            required: true
+      - name: equity_heading
+        label: Equity section heading
+        type: string
+      - name: equity_updates
+        label: New Equity figures
+        type: object
+        description: 'Add one row per date. Enter the CUMULATIVE return since the start, in percent (37.03 means +37.03%).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date}: {value}%'
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: value
+            label: Return on weighted capital, cumulative %
+            type: number
+            required: true
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: content/contact.yml
+    fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: email_label
+        label: Label for the email row
+        type: string
+      - name: email
+        label: Email address
+        type: string
+      - name: links
+        label: Other links
+        type: object
+        list:
+          collapsible:
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: text
+            label: Link text
+            type: string
+          - name: url
+            label: Web address
+            type: string
+            pattern:
+              regex: '^https?://.+$'
+              message: Start with https://
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: content/settings.yml
+    fields:
+      - name: author
+        label: Author name
+        type: string
+        description: 'Shown under the site name, in the home page signature and the portrait caption.'
+      - name: description
+        label: Site description
+        type: text
+        description: 'Shown by search engines and when a link to the site is shared.'
+      - name: disclaimer
+        label: Footer disclaimer
+        type: text
+      - name: chart_note
+        label: Note under the home page chart
+        type: string
+      - name: footer_note
+        label: Copyright line
+        type: string
+      - name: closing_headline
+        label: Headline of the green band (home page)
+        type: string
+      - name: subscribe_headline
+        label: Headline of the green band when e-mail sign-up is on
+        type: string
+      - name: buttondown_username
+        label: Buttondown username (optional)
+        type: string
+        description: 'Fill in to turn the green band into an e-mail sign-up form connected to Buttondown. Leave empty for two plain buttons.'

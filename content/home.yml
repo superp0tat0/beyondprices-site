@@ -1,0 +1,16 @@
+headline: Investing is how I explore the world.
+lede: Results are one way the world answers back.
+portrait: /images/portrait.jpg
+chart_label: FX cumulative return
+chart_link_text: See how I grew my FX portfolio to over 7× its original value →
+intro:
+- label: 01 / The person
+  heading: Curiosity, committed.
+  text: I’m Francie. I began investing at 18, driven by a desire to understand how the world really works. Markets give that curiosity a discipline.
+  link_text: About me →
+  link_to: /about/
+- label: 02 / The approach
+  heading: Beyond the consensus.
+  text: A market price reflects a set of beliefs about the future. My starting point is to ask what must be true for that price to make sense.
+  link_text: My investment philosophy →
+  link_to: /philosophy/
