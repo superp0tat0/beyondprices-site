@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance · Beyond Prices</title>
+<meta name="description" content="Francie’s perspective on investing, markets, and understanding the world.">
+<meta property="og:title" content="Performance · Beyond Prices">
+<meta property="og:description" content="Francie’s perspective on investing, markets, and understanding the world.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function () {
+  // 'first' marks the first page of a visit, so the full entrance plays once per session.
+  var first = true;
+  try { first = !sessionStorage.getItem('bp-seen'); sessionStorage.setItem('bp-seen', '1'); } catch (e) {}
+  document.documentElement.className = 'js' + (first ? ' first' : '') + (window.CSSViewTransitionRule ? '' : ' no-vt');
+})();
+</script>
+</head>
+<body data-base="../">
+<header class="masthead wrap">
+<div class="brandrow">
+<a class="brand" href="../">BEYOND PRICES</a>
+<div class="byline">A perspective by <strong>Francie Chen</strong></div>
+</div>
+<nav class="nav" aria-label="Main">
+<a href="../about/">About</a>
+<a href="../philosophy/">Philosophy</a>
+<a href="../performance/" aria-current="page">Performance<span class="nav-ink"></span></a>
+<a href="../insights/">Insights</a>
+<a href="../monthly-memos/">Memos</a>
+<a href="../contact/">Contact</a>
+</nav>
+</header>
+<main>
+<div class="performance"><div class="page-title"><h1 aria-label="Performance"><span aria-hidden="true"><span class="w"><span style="--i:0">Performance</span></span></span></h1></div><section class="perf-section"><h2>FX Performance</h2><p class="period">2015-09-01 to 2026-10-30 · As of October 30, 2026</p><div class="metrics"><div><span class="metric-label">Portfolio Return</span><strong>22.07%</strong><span class="metric-label">Annualized return</span><p>Cumulative return 826.24%</p></div><div><span class="metric-label">Return net of fees</span><strong>19.28%</strong><span class="metric-label">Annualized return</span><p>Cumulative return 615.79%</p></div></div><div class="legend" id="legend-fx"></div><div class="chart" id="fx" tabindex="0" role="group" aria-label="FX Performance indexed return chart. Use left and right arrow keys to inspect observations."></div><p class="readout" id="readout-fx" aria-live="polite"></p></section><section class="perf-section"><h2>Equity Performance</h2><p class="period">2024-04-01 to 2026-10-30 · As of October 30, 2026</p><div class="metrics"><div><span class="metric-label">Return on weighted capital</span><strong>12.99%</strong><span class="metric-label">Annualized return</span><p>Cumulative return 37.03%</p></div></div><div class="legend" id="legend-equity"></div><div class="chart" id="equity" tabindex="0" role="group" aria-label="Equity Performance indexed return chart. Use left and right arrow keys to inspect observations."></div><p class="readout" id="readout-equity" aria-live="polite"></p></section></div>
+</main>
+<footer class="footer wrap">
+<div class="footer-top">
+<a class="brand" href="../">BEYOND PRICES</a>
+<nav class="footer-nav" aria-label="Footer">
+<a href="../about/">About</a>
+<a href="../philosophy/">Philosophy</a>
+<a href="../performance/" aria-current="page">Performance</a>
+<a href="../insights/">Insights</a>
+<a href="../monthly-memos/">Memos</a>
+<a href="../contact/">Contact</a>
+</nav>
+</div>
+<p class="fineprint">Beyond Prices shares personal views for general information only. It is not investment advice or an offer of any service. Past performance does not guarantee future results.</p>
+<div class="fineprint">© 2026 Beyond Prices</div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/charts.js" defer></script>
+</body>
+</html>
